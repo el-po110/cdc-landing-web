@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
+  { href: "/videos", label: "VIDEOS" },
   { href: "/fechas", label: "FECHAS" },
-  { href: "/contacto", label: "CONTACTO" },
   { href: "/acerca-de", label: "ACERCA DE" },
 ] as const;
 
@@ -31,10 +31,10 @@ export function NavHeader() {
   const home = pathname === "/";
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-[16px] z-10 flex justify-center px-[16px]">
+    <header className="pointer-events-none fixed inset-x-0 top-[16px] z-10 flex justify-center px-[8px] sm:px-[16px]">
       <nav
         aria-label="Secciones"
-        className="pointer-events-auto flex items-center rounded-full bg-black px-[22px] py-[11px] shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+        className="pointer-events-auto flex items-center rounded-full bg-black px-[8px] py-[11px] shadow-[0_10px_28px_rgba(0,0,0,0.45)] sm:px-[22px]"
       >
         <Link
           href="/"
@@ -51,14 +51,14 @@ export function NavHeader() {
             <span key={link.href} className="flex items-center">
               <span
                 aria-hidden
-                className="px-[16px] text-[14px] leading-none font-extrabold text-pure-white"
+                className="px-[5px] text-[12px] leading-none font-extrabold whitespace-nowrap text-pure-white sm:px-[16px] sm:text-[14px]"
               >
                 |
               </span>
               <Link
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-[14px] leading-none font-extrabold tracking-normal transition-colors hover:text-signal-red ${
+                className={`text-[12px] leading-none font-extrabold tracking-normal whitespace-nowrap transition-colors hover:text-signal-red sm:text-[14px] ${
                   active ? "text-signal-red" : "text-pure-white"
                 }`}
               >

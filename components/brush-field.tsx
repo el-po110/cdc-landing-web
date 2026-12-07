@@ -454,8 +454,11 @@ function WindCanvas({
   const ref = useRef<HTMLCanvasElement>(null);
   const paletteRef = useRef(palette);
   const cycleRef = useRef(cycle);
-  paletteRef.current = palette;
-  cycleRef.current = cycle;
+
+  useEffect(() => {
+    paletteRef.current = palette;
+    cycleRef.current = cycle;
+  }, [palette, cycle]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -804,6 +807,9 @@ function WindCanvas({
 export function BrushField() {
   const pathname = usePathname();
   if (pathname === "/reproductor") return null;
+  if (pathname === "/videos") {
+    return <WindCanvas palette={PLAYER_PALETTE} cycle={PLAYER_CYCLE} />;
+  }
   return <WindCanvas palette={PAGE_PALETTES[pathname] ?? PALETTE} />;
 }
 

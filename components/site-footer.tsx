@@ -11,7 +11,7 @@ const music = [
 
 const social = [
   { name: "TikTok", href: "https://tiktok.com/@cvlto.ocvlto" },
-  { name: "Instagram", href: "https://www.instagram.com/cvlto_ocvlto/" },
+  { name: "Instagram", href: "https://www.instagram.com/elcultodeloculto/" },
   { name: "Facebook", href: "https://www.facebook.com/cvlto.ocvlto" },
 ] as const;
 
